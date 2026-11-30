@@ -1,26 +1,40 @@
 ---
-layout: home
+layout: default
+lectures:
+  - _posts/2026-07-27-stream-lecture-1-dag-and-loop.md
+  - _posts/2026-10-28-stream-lecture-2-loops-and-unbounded-computation.md
+  - _posts/2026-08-05-stream-lecture-2-time-state-and-fault-tolerance.md
+  - _posts/2026-11-09-stream-lecture-4-incremental-computation-in-loops.md
 ---
 
-<style>
-  .dbsp-reading { margin: 0 0 .75rem 1.875rem; padding: .65rem 1rem; border-left: 3px solid #9a3412; background: #faf6ef; }
-  .dbsp-reading p { margin: 0; }
-  .dbsp-reading p + p { margin-top: .25rem; }
-</style>
+# 流计算基础
 
-> 🎞 配套分享 slides：[《从数据库看流计算 —— 写给数据库开发者的 Flink 入门》]({{ '/slides/flink-for-db-developers.html' | relative_url }})，基于「流计算基础」系列提炼的 18 页网页幻灯片，浏览器打开即可放映（方向键 / 空格翻页）。
+这四篇写给熟悉数据库、想理解流计算的读者。先看数据依赖怎样决定并行度，再看循环、迟到数据和故障如何影响结果，最后讨论输入改变后怎样增量更新。
 
-## 流计算基础
-
-1. [从并行计算到数据流：依赖、DAG 与执行]({{ '/2026/07/27/stream-lecture-1-dag-and-loop/' | relative_url }})
-2. [循环与无界计算：逻辑时间、进度与结果完整性]({{ '/2026/10/28/stream-lecture-2-loops-and-unbounded-computation/' | relative_url }})
-3. [事件时间、状态与故障恢复]({{ '/2026/08/05/stream-lecture-2-time-state-and-fault-tolerance/' | relative_url }})
-
-<aside class="dbsp-reading" aria-label="第四篇的配套阅读">
-  <p><strong>第四篇的配套阅读</strong> · <a href="{{ '/dbsp-ivm/' | relative_url }}">DBSP 教程《从变化流到增量运行时》</a></p>
-  <p>这套教程由我的 OceanBase（OB）同事<strong>李金懋</strong>制作，共 12 课。第 7 课讲去重，第 11 课讲递归。</p>
-</aside>
-
-<ol start="4">
-  <li><a href="{{ '/2026/11/09/stream-lecture-4-incremental-computation-in-loops/' | relative_url }}">循环中的增量计算</a></li>
+<ol>
+{% for path in page.lectures %}
+  {% assign lecture = site.posts | where: 'path', path | first %}
+  <li><a href="{{ lecture.url | relative_url }}">{{ lecture.title | split: '）：' | last | escape }}</a></li>
+{% endfor %}
 </ol>
+
+## 配套资料
+
+- [从数据库看流计算]({{ '/slides/flink-for-db-developers.html' | relative_url }}) · 写给数据库开发者的 Flink 入门，18 页幻灯片。
+- [DBSP 教程《从变化流到增量运行时》]({{ '/dbsp-ivm/' | relative_url }}) · 我的 OceanBase 同事李金懋制作的 12 课教程。读第四篇时，可以对照第 7 课的去重和第 11 课的递归。
+
+## 写作中
+
+[从 EOS 的状态订阅到可以独立调度的增量计算](https://github.com/qingzhu521/qingzhu521.github.io/tree/main/notes/eos-fluss#readme) · 两篇文章的概要，从网络设备里的慢读者讲到 Fluss 与 Differential Dataflow。
+
+## 其他文章
+
+<ul>
+{% for post in site.posts %}
+  {% unless page.lectures contains post.path %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  {% endunless %}
+{% endfor %}
+</ul>
+
+[订阅 RSS]({{ '/feed.xml' | relative_url }})
