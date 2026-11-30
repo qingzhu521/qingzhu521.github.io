@@ -1,0 +1,6 @@
+# Record revisions to published posts here. New posts use their publication date.
+_posts/2026-07-27-stream-lecture-1-dag-and-loop.md: '2026-11-20T12:24:37+08:00'
+_posts/2026-08-05-stream-lecture-2-time-state-and-fault-tolerance.md: '2026-11-20T12:24:37+08:00'
+_posts/2026-08-06-ai-language-jokes.md: '2026-08-07T10:24:34+08:00'
+_posts/2026-10-28-stream-lecture-2-loops-and-unbounded-computation.md: '2026-11-20T12:24:37+08:00'
+_posts/2026-11-09-stream-lecture-4-incremental-computation-in-loops.md: '2026-11-20T13:06:56+08:00'

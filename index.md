@@ -37,4 +37,18 @@ lectures:
 {% endfor %}
 </ul>
 
+## 最近更新
+
+{% assign updates = site.posts
+  | group_by_exp: 'post', "site.data.post_updates[post.path] | default: post.date | date: '%s'"
+  | sort: 'name' | reverse %}
+<ul>
+{% for update in updates %}
+  {% for post in update.items %}
+    {% assign updated = site.data.post_updates[post.path] | default: post.date %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> · <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: "%Y-%m-%d" }}</time></li>
+  {% endfor %}
+{% endfor %}
+</ul>
+
 [订阅 RSS]({{ '/feed.xml' | relative_url }})
